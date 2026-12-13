@@ -1,6 +1,7 @@
 name: Deploy NexaCloud
 on:
   push:
+  workflow_dispatch:
     branches: [main]
   pull_request:
   repository_dispatch:
