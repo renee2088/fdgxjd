@@ -30,7 +30,7 @@ function get(url, redirects = 5) {
   });
 }
 
-// 最小 zip 解压:只提取 xray 和 geo 数据文件
+// 最小 zip 解压:仅提取核心 xray 二进制(当前配置未启用 geo 路由规则,省去约 20MB 体积)
 function extractZip(buf, wanted) {
   let eocd = -1;
   for (let i = buf.length - 22; i >= 0; i--) {
@@ -71,7 +71,7 @@ async function main() {
   if (!m) throw new Error('checksum not found in dgst');
   const hash = crypto.createHash('sha256').update(zip).digest('hex');
   if (hash.toLowerCase() !== m[1].toLowerCase()) throw new Error('xray zip sha256 mismatch');
-  const files = extractZip(zip, ['xray', 'geoip.dat', 'geosite.dat']);
+  const files = extractZip(zip, ['xray']);
   if (!files.xray) throw new Error('xray binary not found in zip');
   fs.mkdirSync(BIN_DIR, { recursive: true });
   for (const [name, data] of Object.entries(files)) {
