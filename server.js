@@ -199,10 +199,10 @@ function singboxConfig(allNodes, host) {
 }
 
 const HOME_PAGE = `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>山茶小站</title>
-<style>body{font-family:system-ui,sans-serif;margin:0;background:#f7f3ec;color:#3d362c;display:grid;place-items:center;min-height:100vh}
-main{max-width:560px;padding:40px 28px;text-align:center}h1{font-size:34px;margin:0 0 14px}p{line-height:1.9;color:#6b6152}</style></head>
-<body><main><h1>山茶小站</h1><p>记录山里的茶、雨后的路,和一些慢慢来的日子。<br>站点建设中,敬请期待。</p></main></body></html>`;
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>素器造物 | Studio</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;background:#f5f5f4;color:#292524;display:grid;place-items:center;min-height:100vh}
+main{max-width:560px;padding:40px 28px;text-align:center}h1{font-size:32px;margin:0 0 14px;letter-spacing:2px}p{line-height:1.9;color:#78716c}</style></head>
+<body><main><h1>素器造物</h1><p>专注于日常器物结构与极简工业设计。<br>2026 年度作品集整理中，敬请期待。</p></main></body></html>`;
 
 const server = http.createServer((req, res) => {
   const host = (req.headers.host || 'localhost').split(':')[0];
